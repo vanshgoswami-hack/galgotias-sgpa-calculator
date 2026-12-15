@@ -2,6 +2,8 @@
 
 A responsive, browser-only SGPA calculator styled as an institutional examination portal. Enter Theory or Lab/Practical marks, review the half-weight calculation and course-level pass checks, and print a provisional semester summary.
 
+**Live demo:** [Open the SGPA calculator](https://vanshgoswami-hack.github.io/galgotias-sgpa-calculator/)
+
 > **Independent student project:** This calculator is not an official Galgotias University service and is not endorsed by the University. Confirm marks, grade mapping, and passing rules with the Examination Cell before relying on them.
 
 ## Features
