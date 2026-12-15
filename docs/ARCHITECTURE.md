@@ -1,62 +1,24 @@
-# Architecture and walkthrough
+# How the calculator works
 
-## System overview
+The SGPA calculator runs inside your browser. There is no app server, database, or sign-in page. Your marks stay in the open page and are cleared when you close or reset it.
 
-This is a client-side static web application. The page is served as three files; there is no API server, database, account system, or submission endpoint.
+## The three main files
 
-```mermaid
-flowchart TB
-  subgraph Browser
-    UI[index.html\nPortal structure and course template]
-    CSS[style.css\nInstitutional UI, breakpoints, print rules]
-    JS[script.js\nInput events and calculation state]
-    UI --> CSS
-    UI --> JS
-    JS --> DOM[Updated course rows and summary]
-    DOM --> PRINT[Browser print dialog]
-  end
-  PUSH[Push to main] --> ACTION[GitHub Actions Pages workflow]
-  ACTION --> HOST[GitHub Pages]
-```
+- **index.html** lays out the university-style portal, course rows, grade scale, and result summary.
+- **style.css** sets the colors and layout, changes the gradebook into course cards on small screens, and prepares a clean print view.
+- **script.js** adds and removes courses, switches Theory and Lab fields, applies the mark limits, and updates grades and results as you type.
 
-## File responsibilities
+## From marks to SGPA
 
-### `index.html`
+1. The calculator halves each entered mark and adds the components to produce a course score out of 100.
+2. It checks the course score, ETE mark, and combined internal plus MTE score against their pass minimums.
+3. It maps the final score to a grade and grade points. A missed pass requirement gives the course an F and zero points.
+4. It weights each course's points by its credits and averages them for the SGPA.
 
-Defines the institutional header, examination page title, policy strip, gradebook column headings, course-row template, grade scale, result summary, controls, and footer. Stable IDs and classes connect the template to the existing calculator logic.
+## On different screens
 
-### `style.css`
+The desktop layout keeps courses in a compact gradebook. On a phone, the same rows become labeled course cards. Printing hides the controls and formats the courses and result summary as a grade sheet.
 
-Defines the crimson, charcoal, slate, and gold theme; gradebook row layout; alternating row colors; mobile course-card layout below 768 px; accessible input focus rings; optional dark appearance; and a print stylesheet that removes interactive controls and lays out a formal summary.
+## About the portal design
 
-### `script.js`
-
-Owns dynamic row creation/removal, type switching, range clamping, grade mapping, course pass checks, semester status, summary values, theme toggle, reset, and browser print invocation. It stores state only in the current page session.
-
-## Calculation flow
-
-1. Each subject row exposes Theory or Lab/Practical fields and credits.
-2. Entered component marks are halved and summed to a final score out of 100.
-3. A course fails if final score is below 40, ETE below 25/100, or the combined internal/MTE score below 40/100.
-4. The numeric final score maps to grade points; any qualification failure sets grade F and zero points.
-5. The summary uses the credit-weighted grade point formula: `Σ(credits × points) ÷ Σ(credits)`.
-
-Incomplete rows are excluded from the SGPA numerator and denominator. The semester status stays in progress until all course rows have complete marks and credits; any completed failed course marks the semester as failed.
-
-## Responsive behavior
-
-- **Desktop/tablet:** course identity, credits, assessment fields, grade, and checks form a compact gradebook row.
-- **Mobile (under 768 px):** the table header is removed and each course becomes a bordered card. Input labels appear above each field to keep the form readable without horizontal scrolling.
-- **Print:** controls, navigation, helper panels, and remove buttons are hidden. The gradebook, course-level checks, criteria, and official summary remain visible in a landscape grade-sheet layout.
-
-## Hosting
-
-GitHub Actions uploads the repository root as a Pages artifact and deploys it on pushes to `main`. The workflow uses the documented `configure-pages`, `upload-pages-artifact`, and `deploy-pages` actions. No build step is required.
-
-## Privacy and affiliation
-
-Marks stay in browser memory and are not posted to an application backend. Inter is requested from Google Fonts when network access is available. The Galgotias University name and GU emblem treatment are used as a visual reference for this independent student utility; this is not an official University portal.
-
-## Screenshots
-
-Desktop, mobile, pass/fail, and summary views were captured and shown during the project walkthrough. This environment's browser capture tool does not export image files to the repository, so the repository does not contain screenshot assets. The live demo link in the root README opens the same interface.
+The Galgotias University name and emblem treatment are a visual reference for an independent student project. This calculator is not an official University service. The desktop screenshot is in the root [README](../README.md).
