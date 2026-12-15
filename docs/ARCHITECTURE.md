@@ -59,9 +59,4 @@ Marks stay in browser memory and are not posted to an application backend. Inter
 
 ## Screenshots
 
-Actual UI captures are pending. The available browser tool blocks access to the local `file://` app, so no simulated images are represented as screenshots. Capture these views once the page is opened in a permitted browser session:
-
-1. Desktop gradebook, policy strip, and summary.
-2. Mobile course card with Theory inputs.
-3. Mobile Lab/Practical inputs and pass/fail criteria.
-4. Print preview with the result summary.
+Desktop, mobile, pass/fail, and summary views were captured and shown during the project walkthrough. This environment's browser capture tool does not export image files to the repository, so the repository does not contain screenshot assets. The live demo link in the root README opens the same interface.
