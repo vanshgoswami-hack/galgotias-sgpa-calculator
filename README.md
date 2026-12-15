@@ -1,67 +1,33 @@
-# Galgotias University SGPA Calculator
+# Galgotias SGPA Calculator
 
-A responsive, browser-only SGPA calculator styled as an institutional examination portal. Enter Theory or Lab/Practical marks, review the half-weight calculation and course-level pass checks, and print a provisional semester summary.
+A simple way to estimate your semester result. Enter your course marks and credits to see the scaled score, grade, pass checks, and SGPA as you go.
 
-**Live demo:** [Open the SGPA calculator](https://vanshgoswami-hack.github.io/galgotias-sgpa-calculator/)
+**Try the live calculator:** [Open the SGPA portal](https://vanshgoswami-hack.github.io/galgotias-sgpa-calculator/)
 
-> **Independent student project:** This calculator is not an official Galgotias University service and is not endorsed by the University. Confirm marks, grade mapping, and passing rules with the Examination Cell before relying on them.
+> This is an independent student project, not an official Galgotias University service. Check the current rules with the Examination Cell before relying on an estimate.
 
-## Features
+## Using the calculator
 
-- Five editable course rows by default; add or remove courses as needed.
-- Theory and Lab/Practical input modes.
-- Half-weight scaling for every component, with a live per-course breakdown.
-- Course-level pass/fail checks and a semester-level status.
-- Live total credits, marks, percentage, grade points, and credit-weighted SGPA.
-- Light institutional theme by default, optional dark display, mobile course cards, and print/PDF layout.
-- All calculation runs in the browser. There is no application server or database.
+1. Choose Theory or Lab / Practical for each course.
+2. Add credits and marks. Course names are optional; you can add or remove rows.
+3. Follow the scaled breakdown and pass checks shown under each course.
+4. Review the summary at the bottom, then print or save it as a PDF if you need a copy.
 
-## Run locally
+## How marks are counted
 
-Open `index.html` in a modern browser. No package installation or build step is required. The interface uses Inter from Google Fonts when available and falls back to system fonts otherwise.
+Every component is halved and then added to get a score out of 100:
 
-## Walkthrough
+- **Theory:** (IA-1 + IA-2 + MTE + ETE) ÷ 2
+- **Lab / Practical:** (Lab Internal + MTE + ETE) ÷ 2
 
-1. Add a course name (optional) and select **Theory** or **Lab / Practical**.
-2. Enter credits from 1 to 10 and fill the enabled marks fields. Inputs are capped at their stated maximum.
-3. Read the scaled breakdown and each live qualification check beneath the course.
-4. Review the semester status and summary after all course marks are entered.
-5. Use **Print / Save PDF** for a formal grade-sheet view, or **Reset all** to start over.
+A course is marked **F** if any of these minimums are missed: Internal marks + MTE must be at least 40/100, ETE at least 25/100, and the final score at least 40/100. Grades run from O (10 points) to F (0 points). SGPA is the credit-weighted average of the grade points.
 
-### Marking rules represented
+## Desktop view
 
-| Course type | Marks entered | Provisional final score | Qualification checks |
-| --- | --- | --- | --- |
-| Theory | IA-1 / 25, IA-2 / 25, MTE / 50, ETE / 100 | (IA-1 + IA-2 + MTE + ETE) ÷ 2 | IA-1 + IA-2 + MTE ≥ 40/100; ETE ≥ 25/100; final ≥ 40/100 |
-| Lab / Practical | Lab Internal / 50, MTE / 50, ETE / 100 | (Lab Internal + MTE + ETE) ÷ 2 | Lab Internal + MTE ≥ 40/100; ETE ≥ 25/100; final ≥ 40/100 |
+![Desktop screenshot of the SGPA calculator portal](https://github.com/user-attachments/assets/cac11ee5-8086-4806-9dd9-47e7d7f70f37)
 
-Grade points: O 10, A+ 9, A 8, B+ 7, B 6, C 5, P 4, F 0. SGPA is `Σ(credits × grade points) ÷ Σ(credits)`.
+## A note on the build
 
-## Architecture
+The portal is made with HTML, CSS, and JavaScript. HTML lays out the page and course form, CSS handles desktop, mobile, and print views, and JavaScript updates the calculations while you type. Marks stay in the open browser page; there is no app account or server storing them.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the component map, calculation flow, rendering behavior, and deployment details.
-
-```mermaid
-flowchart LR
-  U[Student input] --> H[index.html · semantic portal and course template]
-  H --> J[script.js · DOM events and calculations]
-  J --> R[Live course checks and semester summary]
-  C[style.css · responsive, light/dark, print styles] --> H
-  R --> P[Browser print / Save as PDF]
-  W[GitHub Actions] --> G[GitHub Pages static hosting]
-```
-
-## Screenshots
-
-Desktop, mobile, pass/fail, and summary views were captured and shown in the project walkthrough. The browser tool in this environment does not provide an export path for adding those image files to this repository, so no synthetic screenshots are included here. The live demo above opens the same responsive interface.
-
-## Deploy to GitHub Pages
-
-The repository includes `.github/workflows/deploy-pages.yml`. Once the project is pushed to the `main` branch and Pages is configured to use **GitHub Actions**, pushes to `main` deploy the static site. GitHub documents the Pages workflow steps and settings [here](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
-## Project files
-
-- `index.html` — institutional portal structure, course template, grade scale, and summary.
-- `style.css` — institutional palette, responsive gradebook/cards, theme, focus states, and print rules.
-- `script.js` — dynamic courses, validation, half-weight formulas, grades, qualification checks, SGPA, reset, theme, and print actions.
-- `.github/workflows/deploy-pages.yml` — static GitHub Pages deployment.
+The main files are index.html, style.css, and script.js. The calculation flow and file roles are described in [the architecture notes](docs/ARCHITECTURE.md).
