@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Student SGPA &amp; Provisional Grade Evaluation Portal | GU Examination Cell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="institution-header">
+    <div class="institution-banner">
+      <div class="university-identity">
+        <div class="crest" aria-label="Galgotias University emblem placeholder"><span>GU</span></div>
+        <div class="identity-copy"><div class="institution-name">GALGOTIAS UNIVERSITY</div><div class="institution-location">GREATER NOIDA · EXAMINATION CELL</div></div>
+      </div>
+      <div class="banner-meta"><div class="session-tag"><span>ACADEMIC SESSION</span><b>2026–27</b></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode"><span class="theme-icon">◐</span><span class="theme-text">Display</span></button></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><span>Student Services</span><b>/</b><span>Examination</span><b>/</b><strong>SGPA Evaluation</strong></nav>
+    <section class="page-heading">
+      <div><div class="page-eyebrow">STUDENT ACADEMIC SERVICES</div><h1>Student SGPA &amp; Provisional Grade Evaluation Portal</h1><p>Enter course credits and marks to view your provisional semester result.</p></div>
+      <div class="portal-reference"><span class="reference-mark">EXAM</span><span>PROVISIONAL<br>GRADE SHEET</span></div>
+    </section>
+
+    <section class="policy-strip" aria-label="Official passing criteria">
+      <div class="policy-title"><span class="policy-seal">!</span><div><b>Passing criteria</b><small>Each listed requirement must be met in every course.</small></div></div>
+      <div class="policy-item"><span>ETE minimum</span><b>25 / 100</b></div>
+      <div class="policy-item"><span>Internal + MTE</span><b>40 / 100</b></div>
+      <div class="policy-item"><span>Final course score</span><b>40 / 100</b></div>
+    </section>
+
+    <section class="gradebook" aria-labelledby="gradebookTitle">
+      <div class="gradebook-heading"><div><div class="section-eyebrow">SEMESTER MARKS ENTRY</div><h2 id="gradebookTitle">Course gradebook</h2></div><div class="subject-count"><span id="subjectCount">05</span> courses entered</div></div>
+      <div class="gradebook-table">
+        <div class="table-header" aria-hidden="true"><span>COURSE / SUBJECT TYPE</span><span>CREDITS</span><span class="components-heading">ASSESSMENT COMPONENTS</span><span>GRADE</span></div>
+        <div class="subjects" id="subjects"></div>
+      </div>
+      <div class="gradebook-actions"><button class="add-subject" id="addSubject" type="button"><span>＋</span> Add course</button><span class="weightage-note"><b>Half-weight scheme:</b> Theory (IA-1 + IA-2 + MTE + ETE) ÷ 2 · Practical (Lab + MTE + ETE) ÷ 2</span></div>
+    </section>
+
+    <section class="detail-panels">
+      <div class="grade-scale"><div class="scale-heading"><div><div class="section-eyebrow">PROVISIONAL MAPPING</div><h3>Grade point scale</h3></div><span>OUT OF 100</span></div><div class="scale-list"><div><span class="grade-chip grade-o">O</span><span>90–100</span><b>10 points</b></div><div><span class="grade-chip grade-aplus">A+</span><span>80–89</span><b>9 points</b></div><div><span class="grade-chip grade-a">A</span><span>70–79</span><b>8 points</b></div><div><span class="grade-chip grade-bplus">B+</span><span>60–69</span><b>7 points</b></div><div><span class="grade-chip grade-b">B</span><span>50–59</span><b>6 points</b></div><div><span class="grade-chip grade-c">C</span><span>45–49</span><b>5 points</b></div><div><span class="grade-chip grade-p">P</span><span>40–44</span><b>4 points</b></div><div><span class="grade-chip grade-f">F</span><span>Below 40</span><b>0 points</b></div></div></div>
+      <div class="help-panel"><div class="section-eyebrow">RESULT STATUS</div><h3>Pass requirements</h3><p>A course receives an F if its final score is below 40, ETE is below 25, or Internal + MTE is below 40. The semester is marked fail if any completed course fails.</p><div class="status-key"><span class="key-pass">PASS</span><span>All course requirements met</span><span class="key-fail">FAIL</span><span>One or more requirements missed</span></div></div>
+    </section>
+
+    <section class="result-card" aria-labelledby="resultTitle">
+      <div class="summary-heading"><div><div class="section-eyebrow">OFFICIAL SUMMARY · PROVISIONAL</div><h2 id="resultTitle">Semester result summary</h2></div><div class="summary-status"><span class="semester-status pending" id="semesterStatus">IN PROGRESS</span><span class="live-pill"><i></i> LIVE CALCULATION</span></div></div>
+      <div class="summary-grid">
+        <div class="summary-metric"><span>TOTAL CREDITS</span><b id="totalCredits">0</b></div>
+        <div class="summary-metric"><span>TOTAL MARKS</span><b id="totalMarks">0 <small>/ 0</small></b></div>
+        <div class="summary-metric"><span>GRADE POINTS</span><b id="gradePoints">0</b></div>
+        <div class="summary-metric"><span>OVERALL PERCENTAGE</span><b id="percentage">—</b></div>
+        <div class="final-sgpa"><div><span>FINAL SGPA</span><small>Weighted grade point average</small><div class="sgpa-progress"><span id="sgpaProgress"></span></div></div><b class="sgpa-number" id="sgpa">—<span>/ 10</span></b></div>
+      </div>
+      <div class="summary-foot"><span>GU · EXAMINATION CELL <i>·</i> This is a provisional calculation for student reference.</span><span id="completedLabel">0 complete</span></div>
+    </section>
+
+    <div class="actions"><button class="reset-btn" id="resetAll" type="button"><span>↺</span> Reset all</button><button class="print-btn" id="printResult" type="button"><span>▣</span> Print / Save PDF</button></div>
+  </main>
+  <footer class="institution-footer"><span>GALGOTIAS UNIVERSITY · GREATER NOIDA</span><span>Student SGPA &amp; Provisional Grade Evaluation Portal</span></footer>
+
+  <template id="subjectTemplate"><article class="subject-card">
+    <div class="subject-head"><div class="subject-identity"><span class="subject-index">01</span><input class="subject-name" type="text" placeholder="Enter course / subject name" aria-label="Subject name"></div><div class="subject-head-right"><label class="type-select-wrap"><span class="sr-only">Subject type</span><select class="subject-type" aria-label="Subject type"><option value="theory">Theory</option><option value="lab">Lab / Practical</option></select><span class="select-chevron">⌄</span></label><button type="button" class="remove-subject" aria-label="Remove course">×</button></div></div>
+    <div class="input-grid"><label class="field credits-field"><span>Credits</span><div class="input-shell"><input class="credits" type="number" min="1" max="10" step="1" placeholder="0" aria-label="Credits"><small>cr</small></div></label><div class="mark-fields">
+      <label class="field theory-field"><span>Internal 1 <small> / 25</small></span><div class="input-shell"><input class="mark" data-key="ia1" type="number" min="0" max="25" step="0.5" placeholder="—" aria-label="Internal 1 marks"><small>pts</small></div></label>
+      <label class="field theory-field"><span>Internal 2 <small> / 25</small></span><div class="input-shell"><input class="mark" data-key="ia2" type="number" min="0" max="25" step="0.5" placeholder="—" aria-label="Internal 2 marks"><small>pts</small></div></label>
+      <label class="field theory-field"><span>MTE <small> / 50</small></span><div class="input-shell"><input class="mark" data-key="mte" type="number" min="0" max="50" step="0.5" placeholder="—" aria-label="MTE marks"><small>pts</small></div></label>
+      <label class="field theory-field"><span>ETE <small> / 100</small></span><div class="input-shell"><input class="mark" data-key="ete" type="number" min="0" max="100" step="0.5" placeholder="—" aria-label="ETE marks"><small>pts</small></div></label>
+      <label class="field lab-field"><span>Lab Internal <small> / 50</small></span><div class="input-shell"><input class="mark" data-key="labInternal" type="number" min="0" max="50" step="0.5" placeholder="—" aria-label="Lab internal marks out of 50" disabled><small>pts</small></div></label>
+      <label class="field lab-field"><span>MTE <small> / 50</small></span><div class="input-shell"><input class="mark" data-key="labMte" type="number" min="0" max="50" step="0.5" placeholder="—" aria-label="Lab MTE marks out of 50" disabled><small>pts</small></div></label>
+      <label class="field lab-field"><span>ETE <small> / 100</small></span><div class="input-shell"><input class="mark" data-key="labEte" type="number" min="0" max="100" step="0.5" placeholder="—" aria-label="Lab ETE marks out of 100" disabled><small>pts</small></div></label>
+    </div><div class="grade-cell"><span>Grade</span><span class="grade-badge grade-empty">—</span></div></div>
+    <div class="row-bottom"><div class="breakdown"><span class="break-label">SCALED BREAKDOWN</span><span class="break-value">Enter marks to see your breakdown</span></div><span class="row-status">Awaiting marks</span></div>
+    <div class="criteria-status" aria-live="polite"><span class="criterion internal-check"><i>·</i><span>Internal + MTE ≥ 40</span></span><span class="criterion ete-check"><i>·</i><span>ETE ≥ 25</span></span><span class="official-status">Add marks to check pass status</span></div>
+  </article></template>
+  <script src="script.js"></script>
+</body>
+</html>
