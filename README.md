@@ -53,7 +53,7 @@ flowchart LR
 
 ## Screenshots
 
-No screenshots are committed yet. Capturing the actual local interface is blocked in the current browser environment, so this repository does not include generated or simulated images labeled as screenshots. The views to capture are: desktop gradebook and summary, mobile course cards, a completed pass/fail example, and print preview.
+Desktop, mobile, pass/fail, and summary views were captured and shown in the project walkthrough. The browser tool in this environment does not provide an export path for adding those image files to this repository, so no synthetic screenshots are included here. The live demo above opens the same responsive interface.
 
 ## Deploy to GitHub Pages
 
